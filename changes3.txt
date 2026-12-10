@@ -1,0 +1,15 @@
+Linket til cloudflare skal justere sig efter hvilket sprog, der er valgt. Hvis der er valgt et sprog, som cloudflare ikke har, så vælg engelsk
+
+Engelsk: https://blog.cloudflare.com/1111-withdrawal-from-belgium/
+Tysk: https://blog.cloudflare.com/de-de/1111-withdrawal-from-belgium/
+Fransk: https://blog.cloudflare.com/fr-fr/1111-withdrawal-from-belgium/
+Italiensk: https://blog.cloudflare.com/it-it/1111-withdrawal-from-belgium/
+Nederlandsk: https://blog.cloudflare.com/nl-nl/1111-withdrawal-from-belgium/
+
+Linkteksten skal også  justere sig efter hvilket sprog, der er valgt. Hvis der er valgt et sprog, som cloudflare ikke har, så vælg den engelske teskst
+
+Engelsk: Cloudflare’s forced withdrawal of 1.1.1.1 from Belgium
+Tysk: Gerichtlich erzwungene Einstellung des DNS-Resolvers 1.1.1.1 von Cloudflare in Belgien
+Fransk: Le retrait forcé de 1.1.1.1 par Cloudflare en Belgique
+Italiensk: Il ritiro forzato da parte di Cloudflare di 1.1.1.1 dal Belgio
+Nederlandsk: Cloudflare gaat 1.1.1.1 gedwongen terugtrekken uit België

@@ -1,0 +1,5 @@
+Der skal være et flag ikon til venstre for landet ud for hver underskriver
+
+Overskriften for hvert punkt skal stå på samme linie som tallet
+
+I stedet for "Støtter sagen" så "Anden underskriver" (kan du komme på noget bedre så man ikke forveksler med "andet/anden", når det her er nr. 2?)

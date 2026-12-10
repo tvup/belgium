@@ -1,0 +1,461 @@
+/* ————————————————
+   Opråb til Belgien
+   Design inspireret af Cloudflare (ren, hvid, blå akkents, stor typografi)
+   ———————————————— */
+
+:root {
+    --bg: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #0b6efc;        /* Cloudflare-blå */
+    --accent-hover: #055bd9;
+    --border: #e2e8f0;
+    --flag-black: #000000;
+    --flag-yellow: #fdcd00;
+    --flag-red: #ed2939;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ——— Header ——— */
+.site-header {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 0 24px;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.flag-badge {
+    display: flex;
+    width: 48px;
+    height: 32px;
+    flex-shrink: 0;
+    border: 1px solid rgba(0,0,0,0.08);
+}
+
+.site-title {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin: 0;
+}
+
+/* ——— Brand (flag + title) ——— */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.brand .flag-badge {
+    width: 48px;
+    height: 32px;
+    border: 1px solid rgba(0,0,0,0.08);
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.site-subtitle {
+    color: var(--muted);
+    font-size: 16px;
+    margin-top: 4px;
+    max-width: 700px;
+}
+
+/* ——— Hero ——— */
+.hero {
+    padding: 60px 0 40px;
+}
+
+.hero h2 {
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 17px;
+    margin-bottom: 16px;
+    max-width: 720px;
+}
+
+.hero a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.hero a:hover {
+    border-bottom-color: var(--accent);
+}
+
+/* ——— Issues ——— */
+.issue {
+    padding: 56px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.issue:last-child { border-bottom: none; }
+
+.issue-inner {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+.issue-marker {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.issue-content h3 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.3px;
+}
+
+.issue-content p {
+    color: var(--muted);
+    font-size: 17px;
+    margin-bottom: 12px;
+    max-width: 680px;
+}
+
+.issue-content a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 1px solid transparent;
+}
+
+.issue-content a:hover {
+    border-bottom-color: var(--accent);
+}
+
+/* ——— CTA ——— */
+.cta {
+    padding: 64px 0;
+    text-align: center;
+    background: #f8fafc;
+}
+
+.flag-large {
+    display: flex;
+    width: 160px;
+    height: 100px;
+    margin: 0 auto 24px;
+    border: 1px solid rgba(0,0,0,0.08);
+}
+
+.cta-content h2 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.cta-content ul {
+    list-style: none;
+    text-align: left;
+    display: inline-block;
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.cta-content li {
+    font-size: 17px;
+    color: var(--text);
+    margin-bottom: 14px;
+    padding-left: 24px;
+    position: relative;
+}
+
+.cta-content li::before {
+    content: "▹";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.cta-content strong { color: var(--text); }
+
+/* ——— Footer ——— */
+.site-footer {
+    padding: 32px 0;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+}
+
+.site-footer a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+/* ——— Language selector ——— */
+.lang-selector-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+    padding: 6px 12px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+}
+
+.lang-selector-wrapper label {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.lang-selector-wrapper select {
+    font-size: 15px;
+    padding: 6px 28px 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--text);
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath fill='%236b7280' d='M5 6 0 0h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 10px 6px;
+}
+
+.lang-selector-wrapper select:hover {
+    border-color: var(--accent);
+}
+
+.lang-selector-wrapper select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0, 0, 255, 0.1);
+}
+
+/* ——— Signatures ——— */
+.signatures {
+    padding: 64px 0;
+    background: #f8fafc;
+    border-top: 1px solid var(--border);
+}
+
+.signatures h2 {
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.signatures-intro {
+    text-align: center;
+    color: var(--muted);
+    font-size: 17px;
+    margin-bottom: 32px;
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.signature-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 640px;
+    margin: 0 auto 48px;
+}
+
+.signature-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.signature-name {
+    font-weight: 600;
+    color: var(--text);
+    min-width: 220px;
+}
+
+.signature-role {
+    color: var(--muted);
+    font-size: 14px;
+    margin-left: auto;
+}
+
+.signatures-note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 15px;
+    margin-top: 24px;
+}
+
+/* ——— Flag stripes (reusable) ——— */
+.flag-stripe {
+    flex: 1;
+    height: 100%;
+}
+.flag-black { background: var(--flag-black); }
+.flag-yellow { background: var(--flag-yellow); }
+.flag-red { background: var(--flag-red); }
+
+/* ——— Medunderskriver-formular ——— */
+.sign-form {
+    max-width: 640px;
+    margin: 0 auto 32px;
+    background: #fff;
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.sign-form h3 {
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.sign-form p[data-i18n="form-intro"] {
+    text-align: center;
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 24px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 6px;
+    color: var(--text);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 15px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(11, 110, 252, 0.1);
+}
+
+.form-group textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.form-hint {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.sign-form button {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 16px;
+    font-weight: 700;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.sign-form button:hover {
+    background: var(--accent-hover);
+}
+
+.sign-form button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.form-message {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 15px;
+}
+
+.form-message.success { color: #059669; }
+.form-message.error { color: #dc2626; }
+.form-message.info { color: var(--muted); }
+
+/* ——— Responsive ——— */
+@media (max-width: 600px) {
+    .hero h2 { font-size: 28px; }
+    .issue-inner { flex-direction: column; align-items: flex-start; }
+    .issue-marker { align-self: flex-start; }
+    .flag-large { width: 120px; height: 75px; }
+}

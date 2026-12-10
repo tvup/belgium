@@ -1,0 +1,7 @@
+Der skal være afstand mellem sidste underskriver og formularen
+
+Nr. 2 underskriver, skal have en passende tekst anden end "Medunderskriver"
+
+Ud over Det land, som vi tror, brugeren er fra (det skal være øverst i dropdown), og Europa, som skal være næstøverst, så sorter landene alfabetisk
+
+Ændr "Europa (EU)" til på dansk: "EU", engelsk: European Union, og de andre sprog (fransk, tysk, italiensk og nederlandsk) tilsvarende, hvad der er kutyme, man siger.

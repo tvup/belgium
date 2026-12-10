@@ -1,0 +1,11 @@
+Formularen:
+- Fjern "Ønsker du at blive medunderskriver? Kontakt afsenderen."
+- "Bruges kun til at forhindre dobbelt-underskrift. Vises ikke offentligt." lad være med at skrive det så åbenlyst, at det er derfor.
+- Alle EU-lande skal være mulige at vælge i formularen, skriv at det udelukkende bruges til "indtrykket".
+- Skriv at email slettes efter 2 dage.
+- Ingen "korte hilsen"
+
+Andet:
+- Titel-teksten på det andet cloudflare link følger stadig ikke det valgte sprog (skal gøres på samme måde som det første) 
+- Siden skal forsøge automatisk at have sprogvælgeren sat ud fra den bruger, der besøger siden.
+- Tallet i blåt på hvert punkt, skal stå i stedet for det tal først på overskriften
