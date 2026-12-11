@@ -880,6 +880,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 var val = mapping[code] || (euCodes.indexOf(code) >= 0 ? 'eu' : 'other');
                 countrySelect.value = val;
 
+                // Reorder dropdown: foreslået land øverst, EU som næst, resten alfabetisk
+                reorderCountryOptions(val);
+
                 // Opdater hint baseret på valgt land
                 var lang = currentLang || 'da';
                 var hintKey = 'form-country-hint';
@@ -892,6 +895,38 @@ document.addEventListener('DOMContentLoaded', function () {
             .catch(function () {
                 // Stille fejl – brugeren vælger selv manuelt
             });
+    }
+
+    // Reorder country options: suggested country first, EU second, then alphabetical
+    function reorderCountryOptions(suggestedCode) {
+        var options = Array.from(countrySelect.options);
+        var placeholder = options[0]; // Første option er "Vælg land…"
+        var rest = options.slice(1);
+
+        // Find suggested og EU option
+        var suggestedOpt = rest.find(function (o) { return o.value === suggestedCode; });
+        var euOpt = rest.find(function (o) { return o.value === 'eu'; });
+
+        // Fjern suggested og EU fra resten
+        var others = rest.filter(function (o) {
+            return o.value !== suggestedCode && o.value !== 'eu';
+        });
+
+        // Sorter resten alfabetisk på teksten
+        others.sort(function (a, b) {
+            return a.text.localeCompare(b.text, undefined, { sensitivity: 'base' });
+        });
+
+        // Genopbyg rækkefølgen: placeholder, suggested, EU, resten
+        var newOrder = [placeholder].concat(
+            suggestedOpt ? [suggestedOpt] : [],
+            euOpt ? [euOpt] : [],
+            others
+        );
+
+        // Tøm og tilføj i ny rækkefølge
+        countrySelect.innerHTML = '';
+        newOrder.forEach(function (o) { countrySelect.appendChild(o); });
     }
 
     // Formular-indsendelse
