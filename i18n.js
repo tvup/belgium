@@ -656,7 +656,7 @@ function isValidEmailFormat(email) {
 // Verificér at e-mailen findes (via API-endpoint)
 async function verifyEmailExists(email) {
     try {
-        var response = await fetch(API_CONFIG.endpoint + '/verify-email?email=' + encodeURIComponent(email), {
+        var response = await fetch(API_CONFIG.endpoint + '.php?email=' + encodeURIComponent(email) + '&action=verify-email', {
             method: 'GET',
             headers: { 'Content-Type': 'application/json' }
         });

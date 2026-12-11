@@ -42,8 +42,8 @@ function writeJsonFile($file, $data) {
     return file_put_contents($file, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 }
 
-// GET /api/signatures/verify-email?email=...
-if ($method === 'GET' && strpos($request_uri, '/verify-email') !== false) {
+// GET /api/signatures.php?email=...&action=verify-email
+if ($method === 'GET' && (strpos($request_uri, '/verify-email') !== false || isset($_GET['action']) && $_GET['action'] === 'verify-email')) {
     $email = isset($_GET['email']) ? strtolower(trim($_GET['email'])) : '';
     
     if (!$email) {
