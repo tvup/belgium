@@ -10,6 +10,11 @@ header('Access-Control-Allow-Headers: Content-Type');
 $method = $_SERVER['REQUEST_METHOD'];
 $request_uri = $_SERVER['REQUEST_URI'];
 
+// Cloudflare Turn / Turnstile konfiguration
+// Erstat med din rigtige Secret key fra Cloudflare dashboard
+$turnSecretKey = 'YOUR_TURN_SECRET_KEY';
+$turnVerifyUrl = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
+
 // Håndter preflight OPTIONS
 if ($method === 'OPTIONS') {
     http_response_code(200);
@@ -82,6 +87,34 @@ if ($method === 'POST') {
         http_response_code(409);
         echo json_encode(['success' => false, 'error' => 'Allerede underskrevet']);
         exit;
+    }
+
+    // Cloudflare Turn validering (hvis konfigureret)
+    if ($turnSecretKey !== 'YOUR_TURN_SECRET_KEY') {
+        $turnToken = $input['turnToken'] ?? '';
+        if (!$turnToken) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'error' => 'Sikkerhedstoken mangler']);
+            exit;
+        }
+
+        $ch = curl_init($turnVerifyUrl);
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
+            'secret' => $turnSecretKey,
+            'response' => $turnToken
+        ]));
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
+        $turnResponse = curl_exec($ch);
+        curl_close($ch);
+
+        $turnResult = json_decode($turnResponse, true);
+        if (!$turnResult || !isset($turnResult['success']) || $turnResult['success'] !== true) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'error' => 'Sikkerhedstjek mislykkedes']);
+            exit;
+        }
     }
     
     // Gem underskrift

@@ -655,8 +655,8 @@ var API_CONFIG = {
     endpoint: '/api/signatures',
     timeout: 10000,
     // Cloudflare Turn sitekey — erstat med din egen nøgle fra Cloudflare dashboard
-    turnSiteKey: '0x0000000000000000000000000000000000000000',
-    turnEnabled: false // sæt til true når Cloudflare Turn er konfigureret
+    turnSiteKey: '0x4AAAAAAGqFK7EGa6wpfR8-',
+    turnEnabled: true // sæt til true når Cloudflare Turn er konfigureret
 };
 
 // E-mail validering: grundlæggende format-check
@@ -975,11 +975,12 @@ document.addEventListener('DOMContentLoaded', function () {
         }
 
         // Cloudflare Turn CAPTCHA (hvis aktiveret)
+        var turnToken = '';
         if (API_CONFIG.turnEnabled && typeof turn !== 'undefined') {
-            var token = await turn.render(API_CONFIG.turnSiteKey, {
+            turnToken = await turn.render(API_CONFIG.turnSiteKey, {
                 action: 'signup'
             });
-            if (!token) {
+            if (!turnToken) {
                 showMessage(i18n[currentLang || 'da']['form-spam'], 'error');
                 submitBtn.disabled = false;
                 submitBtn.textContent = i18n[currentLang || 'da']['form-submit'];
@@ -1008,7 +1009,8 @@ document.addEventListener('DOMContentLoaded', function () {
             email: email,
             country: country,
             message: message,
-            timestamp: new Date().toISOString()
+            timestamp: new Date().toISOString(),
+            turnToken: turnToken
         };
 
         try {
