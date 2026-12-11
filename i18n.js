@@ -655,8 +655,8 @@ var API_CONFIG = {
     endpoint: '/api/signatures',
     timeout: 10000,
     // Cloudflare Turn sitekey — erstat med din egen nøgle fra Cloudflare dashboard
-    turnSiteKey: '',
-    turnEnabled: false // sæt til true og indsæt sitekey når Cloudflare Turn er konfigureret
+    turnSiteKey: '0x4AAAAAAGqFK7EGa6wpfR8-',
+    turnEnabled: true // sæt til true og indsæt sitekey når Cloudflare Turn er konfigureret
 };
 
 // E-mail validering: grundlæggende format-check
