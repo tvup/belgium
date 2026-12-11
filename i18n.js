@@ -868,7 +868,7 @@ document.addEventListener('DOMContentLoaded', function () {
         // Kun foreslå hvis brugeren ikke allerede har valgt
         if (countrySelect.value) return;
 
-        fetch('https://ipapi.co/json/')
+        fetch('https://ipapi.co/json/', { mode: 'cors' })
             .then(function (r) { return r.json(); })
             .then(function (data) {
                 var code = data.country_code ? data.country_code.toLowerCase() : '';
