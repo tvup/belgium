@@ -661,7 +661,7 @@ async function verifyEmailExists(email) {
             headers: { 'Content-Type': 'application/json' }
         });
         var data = await response.json();
-        return response.ok && data.exists === true;
+        return response.ok && data.exists !== true;
     } catch (err) {
         // Hvis verifikations-endpoint ikke findes, accepter e-mailen
         return true;
