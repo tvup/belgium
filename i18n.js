@@ -115,8 +115,6 @@ var i18n = {
         'form-country-se': '🇸🇪 Sverige',
         'form-country-other': 'Andet land',
         'form-country-hint': 'Vi foreslår dit land baseret på din internetforbindelse. Vælget anvendes udelukkende til indtrykket.',
-        'form-message': 'Din korte hilsen (valgfrit)',
-        'form-message-placeholder': 'Skriv et par ord om hvorfor du støtter et åbent internet',
         'form-submit': 'Skriv under',
         'form-success': 'Tak for din underskrift! Den vil snart vises på listen.',
         'form-error': 'Noget gik galt. Prøv igen senere.',
@@ -218,8 +216,6 @@ var i18n = {
         'form-country-se': '🇸🇪 Sweden',
         'form-country-other': 'Other country',
         'form-country-hint': 'We suggest your country based on your internet connection. Your choice is used solely for the impression.',
-        'form-message': 'Your short message (optional)',
-        'form-message-placeholder': 'Write a few words about why you support an open internet',
         'form-submit': 'Sign',
         'form-success': 'Thank you for signing! It will appear on the list shortly.',
         'form-error': 'Something went wrong. Please try again later.',
@@ -321,8 +317,6 @@ var i18n = {
         'form-country-se': '🇸🇪 Suède',
         'form-country-other': 'Autre pays',
         'form-country-hint': 'Nous suggérons votre pays en fonction de votre connexion Internet. Votre choix est utilisé uniquement pour l’indication.',
-        'form-message': 'Votre court message (facultatif)',
-        'form-message-placeholder': 'Écrivez quelques mots sur la raison pour laquelle vous soutenez un internet ouvert',
         'form-submit': 'Signer',
         'form-success': 'Merci d\'avoir signé ! Votre signature apparaîtra bientôt sur la liste.',
         'form-error': 'Une erreur est survenue. Veuillez réessayer plus tard.',
@@ -426,8 +420,6 @@ var i18n = {
         'form-country-se': '🇸🇪 Schweden',
         'form-country-other': 'Anderes Land',
         'form-country-hint': 'Wir schlagen Ihr Land basierend auf Ihrer Internetverbindung vor. Ihre Wahl wird ausschließlich für den Eindruck verwendet.',
-        'form-message': 'Ihre kurze Nachricht (optional)',
-        'form-message-placeholder': 'Schreiben Sie ein paar Worte, warum Sie ein offenes Internet unterstützen',
         'form-submit': 'Unterschreiben',
         'form-success': 'Vielen Dank für Ihre Unterschrift! Sie wird bald auf der Liste erscheinen.',
         'form-error': 'Etwas ist schiefgelaufen. Bitte versuchen Sie es später noch einmal.',
@@ -531,8 +523,6 @@ var i18n = {
         'form-country-se': '🇸🇪 Svezia',
         'form-country-other': 'Altro paese',
         'form-country-hint': 'Suggeriamo il tuo paese in base alla tua connessione Internet. La tua scelta è utilizzata solo per l’impressione.',
-        'form-message': 'Il tuo breve messaggio (facoltativo)',
-        'form-message-placeholder': 'Scrivi qualche parola sul perché sostieni un internet aperto',
         'form-submit': 'Firma',
         'form-success': 'Grazie per aver firmato! Apparirà nell\'elenco a breve.',
         'form-error': 'Qualcosa è andato storto. Riprova più tardi.',
@@ -636,8 +626,6 @@ var i18n = {
         'form-country-se': '🇸🇪 Zweden',
         'form-country-other': 'Ander land',
         'form-country-hint': 'We stellen je land voor op basis van je internetverbinding. Je keuze wordt alleen gebruikt voor de indruk.',
-        'form-message': 'Je korte boodschap (optioneel)',
-        'form-message-placeholder': 'Schrijf een paar woorden over waarom je een open internet steunt',
         'form-submit': 'Onderteken',
         'form-success': 'Bedankt voor je handtekening! Deze verschijnt spoedig op de lijst.',
         'form-error': 'Er is iets fout gegaan. Probeer het later nog eens.',
@@ -949,7 +937,6 @@ document.addEventListener('DOMContentLoaded', function () {
         var name = document.getElementById('form-name').value.trim();
         var email = document.getElementById('form-email').value.trim();
         var country = countrySelect.value;
-        var message = document.getElementById('form-message').value.trim();
 
         if (!name || !email || !country) {
             showMessage(i18n[currentLang || 'da']['form-error'], 'error');
@@ -1008,7 +995,6 @@ document.addEventListener('DOMContentLoaded', function () {
             name: name,
             email: email,
             country: country,
-            message: message,
             timestamp: new Date().toISOString(),
             turnToken: turnToken
         };
