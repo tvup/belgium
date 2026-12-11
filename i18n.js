@@ -976,8 +976,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
         // Cloudflare Turn CAPTCHA (hvis aktiveret)
         var turnToken = '';
-        if (API_CONFIG.turnEnabled && typeof turn !== 'undefined') {
-            turnToken = await turn.render(API_CONFIG.turnSiteKey, {
+        if (API_CONFIG.turnEnabled && typeof turnstile !== 'undefined') {
+            turnToken = await turnstile.render(API_CONFIG.turnSiteKey, {
                 action: 'signup'
             });
             if (!turnToken) {
