@@ -27,7 +27,7 @@ var i18n = {
 
         // Issue 2
         'issue2-h3': 'Vi rammer de forkerte',
-        'issue2-p1': 'Når man bekæmper ulovligt indhold ved at blokere DNS eller tvinge infrastruktur-selskaber til at afbryde forbindelser, så rammer man ikke syndebukkene. Man rammer den uskyldige dansker, belgier eller europæer, der bare prøver at komme på nettet. Man rammer små virksomheder, der mister kunder. Man rammer sikkerheden og stabiliteten i hele netværket.',
+        'issue2-p1': 'Når man bekæmper ulovligt indhold ved at blokere DNS eller tvinge infrastruktur-selskaber til at afbryde forbindelser, så rammer man ikke syndebukkene. Man rammer den uskyldige belgier eller europæer, der bare prøver at komme på nettet. Man rammer små virksomheder, der mister kunder. Man rammer sikkerheden og stabiliteten i hele netværket.',
         'issue2-p2': 'Problemet ligger hos dem, der ulovligt deler indhold — ikke hos dem, der leverer røret, dataene løber igennem. At straffe infrastrukturen er at ramme de forkerte.',
 
         // Issue 3
@@ -122,7 +122,10 @@ var i18n = {
         'form-error': 'Noget gik galt. Prøv igen senere.',
         'form-duplicate': 'Du har allerede skrevet under med denne e-mail.',
         'form-spam': 'Beklager, vi kunne ikke godkende indsendelsen.',
-        'form-loading': 'Gemmer…'
+        'form-loading': 'Gemmer…',
+        'form-invalid-email': 'Indtast en gyldig e-mailadresse.',
+        'form-captcha-failed': 'Sikkerhedstjek mislykkedes. Prøv igen.',
+        'form-verifying': 'Verificerer e-mail…'
     },
 
     en: {
@@ -139,7 +142,7 @@ var i18n = {
         'issue1-p1': 'Ordering internet providers to block access to websites is censorship — whether it is called "copyright enforcement" or "child protection". Once you start censoring the net, it is only a matter of time before the blocklist grows. Today it is pirate sites. Tomorrow it could be critical media, political opponents or unwanted opinions.',
         'issue1-p2': 'Censorship does not protect us. It only protects power against resistance.',
         'issue2-h3': 'We hit the wrong targets',
-        'issue2-p1': 'When you fight illegal content by blocking DNS or forcing infrastructure companies to cut connections, you do not hit the culprits. You hit the innocent Dane, Belgian or European who just wants to get online. You hit small businesses losing customers. You hit the security and stability of the entire network.',
+        'issue2-p1': 'When you fight illegal content by blocking DNS or forcing infrastructure companies to cut connections, you do not hit the culprits. You hit the innocent Belgian or European who just wants to get online. You hit small businesses losing customers. You hit the security and stability of the entire network.',
         'issue2-p2': 'The problem lies with those who illegally share content — not with those who provide the pipe the data runs through. Punishing the infrastructure is hitting the wrong targets.',
         'issue3-h3': 'When we lose each other on the net',
         'issue3-p1': '{{cloudflare-dns}} because they will not be part of censoring the internet. That worries me. When the biggest actors on the net start leaving a country out of fear of being forced to surveil and block, we all lose.',
@@ -222,7 +225,10 @@ var i18n = {
         'form-error': 'Something went wrong. Please try again later.',
         'form-duplicate': 'You have already signed with this email address.',
         'form-spam': 'Sorry, we could not accept the submission.',
-        'form-loading': 'Saving…'
+        'form-loading': 'Saving…',
+        'form-invalid-email': 'Please enter a valid email address.',
+        'form-captcha-failed': 'Security check failed. Please try again.',
+        'form-verifying': 'Verifying email…'
     },
 
     fr: {
@@ -239,7 +245,7 @@ var i18n = {
         'issue1-p1': 'Ordonner aux fournisseurs d\'accès internet de bloquer l\'accès à des sites web est de la censure — que l\'on appelle cela "application du droit d\'auteur" ou "protection de l\'enfance". Une fois que l\'on commence à censurer le net, il ne s\'écoule que peu de temps avant que la liste des blocages ne s\'allonge. Aujourd\'hui ce sont les sites de piratage. Demain ce pourront être les médias critiques, les opposants politiques ou les opinions indésirables.',
         'issue1-p2': 'La censure ne nous protège pas. Elle ne protège que le pouvoir contre la résistance.',
         'issue2-h3': 'Nous frappons les mauvaises cibles',
-        'issue2-p1': 'Quand on combat les contenus illégaux en bloquant le DNS ou en forçant les entreprises d\'infrastructure à couper les connexions, on ne frappe pas les coupables. On frappe le Danois, le Belge ou l\'Européen innocent qui essaie simplement d\'aller sur internet. On frappe les petites entreprises qui perdent des clients. On frappe la sécurité et la stabilité de tout le réseau.',
+        'issue2-p1': 'Quand on combat les contenus illégaux en bloquant le DNS ou en forçant les entreprises d\'infrastructure à couper les connexions, on ne frappe pas les coupables. On frappe le Belge ou l\'Européen innocent qui essaie simplement d\'aller sur internet. On frappe les petites entreprises qui perdent des clients. On frappe la sécurité et la stabilité de tout le réseau.',
         'issue2-p2': 'Le problème vient de ceux qui partagent illégalement des contenus — pas de ceux qui fournissent le tuyau par lequel les données circulent. Puni l\'infrastructure, c\'est frapper les mauvaises cibles.',
         'issue3-h3': 'Quand nous nous perdons sur le net',
         'issue3-p1': '{{cloudflare-dns}} parce qu\'ils ne veulent pas participer à la censure d\'internet. Cela m\'inquiète. Quand les plus grands acteurs du net commencent à quitter un pays par peur d\'être forcés de surveiller et bloquer, nous perdons tous.',
@@ -322,7 +328,10 @@ var i18n = {
         'form-error': 'Une erreur est survenue. Veuillez réessayer plus tard.',
         'form-duplicate': 'Vous avez déjà signé avec cette adresse e-mail.',
         'form-spam': 'Désolé, nous n\'avons pas pu accepter la soumission.',
-        'form-loading': 'Enregistrement…'
+        'form-loading': 'Enregistrement…',
+        'form-invalid-email': 'Veuillez saisir une adresse e-mail valide.',
+        'form-captcha-failed': 'Vérification de sécurité échouée. Veuillez réessayer.',
+        'form-verifying': 'Vérification de l\'e-mail…'
     },
 
     de: {
@@ -339,7 +348,7 @@ var i18n = {
         'issue1-p1': 'Internetanbieter anzuweisen, den Zugriff auf Webseiten zu blockieren, ist Zensur — egal ob es "Urheberrechtsdurchsetzung" oder "Kinderschutz" heißt. Sobald man beginnt, das Netz zu zensieren, ist es nur eine Frage der Zeit, bis die Sperrliste wächst. Heute sind es Piratenseiten. Morgen könnten es kritische Medien, politische Gegner oder unerwünschte Meinungen sein.',
         'issue1-p2': 'Zensur schützt uns nicht. Sie schützt nur die Macht gegen Widerstand.',
         'issue2-h3': 'Wir treffen die falschen Ziele',
-        'issue2-p1': 'Wenn man illegale Inhalte bekämpft, indem man DNS blockiert oder Infrastruktur-Unternehmen zwingt, Verbindungen zu kappen, trifft man nicht die Täter. Man trifft den unschuldigen Dänen, Belgier oder Europäer, der einfach nur online sein will. Man trifft kleine Unternehmen, die Kunden verlieren. Man trifft die Sicherheit und Stabilität des gesamten Netzwerks.',
+        'issue2-p1': 'Wenn man illegale Inhalte bekämpft, indem man DNS blockiert oder Infrastruktur-Unternehmen zwingt, Verbindungen zu kappen, trifft man nicht die Täter. Man trifft den unschuldigen Belgier oder Europäer, der einfach nur online sein will. Man trifft kleine Unternehmen, die Kunden verlieren. Man trifft die Sicherheit und Stabilität des gesamten Netzwerks.',
         'issue2-p2': 'Das Problem liegt bei denen, die Inhalte illegal teilen — nicht bei denen, die das Rohr bereitstellen, durch das die Daten laufen. Die Infrastruktur zu bestrafen bedeutet, die falschen Ziele zu treffen.',
         'issue3-h3': 'Wenn wir uns im Netz verlieren',
         'issue3-p1': '{{cloudflare-dns}} weil sie nicht Teil der Zensur des Internets sein wollen. Das macht mir Sorgen. Wenn die größten Akteure im Netz ein Land verlassen aus Angst, gezwungen zu werden zu überwachen und zu blockieren, verlieren wir alle.',
@@ -424,7 +433,10 @@ var i18n = {
         'form-error': 'Etwas ist schiefgelaufen. Bitte versuchen Sie es später noch einmal.',
         'form-duplicate': 'Sie haben bereits mit dieser E-Mail-Adresse unterschrieben.',
         'form-spam': 'Tut mir leid, die Einsendung konnte nicht akzeptiert werden.',
-        'form-loading': 'Speichern…'
+        'form-loading': 'Speichern…',
+        'form-invalid-email': 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+        'form-captcha-failed': 'Sicherheitsprüfung fehlgeschlagen. Bitte versuchen Sie es erneut.',
+        'form-verifying': 'E-Mail wird verifiziert…'
     },
 
     it: {
@@ -441,7 +453,7 @@ var i18n = {
         'issue1-p1': 'Ordinare ai provider internet di bloccare l\'accesso a siti web è censura — che si chiami "tutela del diritto d\'autore" o "protezione dei bambini". Una volta iniziata la censura in rete, è solo questione di tempo prima che la lista di blocchi si allunghi. Oggi sono i siti pirata. Domani potrebbero essere media critici, oppositori politici o opinioni sgradite.',
         'issue1-p2': 'La censura non ci protegge. Protegge solo il potere contro la resistenza.',
         'issue2-h3': 'Colpiscono i bersagli sbagliati',
-        'issue2-p1': 'Quando si combatte il contenuto illegale bloccando il DNS o costringendo le aziende di infrastruttura a interrompere le connessioni, non si colpiscono i colpevoli. Si colpisce il danese, il belga o l\'europeo innocente che vuole solo andare online. Si colpiscono le piccole imprese che perdono clienti. Si colpisce la sicurezza e la stabilità dell\'intera rete.',
+        'issue2-p1': 'Quando si combatte il contenuto illegale bloccando il DNS o costringendo le aziende di infrastruttura a interrompere le connessioni, non si colpiscono i colpevoli. Si colpisce il belga o l\'europeo innocente che vuole solo andare online. Si colpiscono le piccole imprese che perdono clienti. Si colpisce la sicurezza e la stabilità dell\'intera rete.',
         'issue2-p2': 'Il problema sta in chi condivide contenuti illegalmente — non in chi fornisce il tubo attraverso cui corrono i dati. Punire l\'infrastruttura significa colpire i bersagli sbagliati.',
         'issue3-h3': 'Quando ci perdiamo nella rete',
         'issue3-p1': '{{cloudflare-dns}} perché non vogliono partecipare alla censura di internet. Questo mi preoccupa. Quando i più grandi attori della rete iniziano ad abbandonare un paese per timore di essere costretti a sorvegliare e bloccare, perdiamo tutti.',
@@ -526,7 +538,10 @@ var i18n = {
         'form-error': 'Qualcosa è andato storto. Riprova più tardi.',
         'form-duplicate': 'Hai già firmato con questo indirizzo e-mail.',
         'form-spam': 'Mi dispiace, non siamo riusciti ad accettare l\'invio.',
-        'form-loading': 'Salvataggio…'
+        'form-loading': 'Salvataggio…',
+        'form-invalid-email': 'Inserisci un indirizzo email valido.',
+        'form-captcha-failed': 'Controllo di sicurezza fallito. Riprova.',
+        'form-verifying': 'Verifica email in corso…'
     },
 
     nl: {
@@ -543,7 +558,7 @@ var i18n = {
         'issue1-p1': 'Internetproviders bevelen om de toegang tot websites te blokkeren is censuur — of het nu "handhaving van auteursrecht" of "kindbescherming" heet. Zodra je begint met censureren van het net, is het alleen een kwestie van tijd voordat de blokkadelijst groeit. Vandaag zijn het piratesites. Morgen kunnen het kritische media, politieke tegenstanders of ongewenste meningen zijn.',
         'issue1-p2': 'Censuur beschermt ons niet. Het beschermt alleen de macht tegen weerstand.',
         'issue2-h3': 'We raken de verkeerde doelen',
-        'issue2-p1': 'Wanneer je illegale inhoud bestrijdt door DNS te blokkeren of infrastructuurbedrijven te dwingen verbindingen te verbreken, raak je niet de daders. Je raakt de onschuldige Deen, Belg of Europeaan die gewoon online wil. Je raakt kleine bedrijven die klanten verliezen. Je raakt de veiligheid en stabiliteit van het hele netwerk.',
+        'issue2-p1': 'Wanneer je illegale inhoud bestrijdt door DNS te blokkeren of infrastructuurbedrijven te dwingen verbindingen te verbreken, raak je niet de daders. Je raakt de onschuldige Belg of Europeaan die gewoon online wil. Je raakt kleine bedrijven die klanten verliezen. Je raakt de veiligheid en stabiliteit van het hele netwerk.',
         'issue2-p2': 'Het probleem ligt bij diegenen die illegale inhoud delen — niet bij degenen die de buis leveren waar door de gegevens stromen. De infrastructuur bestraffen betekent de verkeerde doelen raken.',
         'issue3-h3': 'Wanneer we elkaar kwijtraken op het net',
         'issue3-p1': '{{cloudflare-dns}} omdat ze niet willen deelnemen aan internetcensuur. Dat maakt me zorgen. Wanneer de grootste actoren op het net een land gaan verlaten uit angst gedwongen te worden te controleren en te blokkeren, verliezen we allemaal.',
@@ -628,9 +643,42 @@ var i18n = {
         'form-error': 'Er is iets fout gegaan. Probeer het later nog eens.',
         'form-duplicate': 'Je hebt al getekend met dit e-mailadres.',
         'form-spam': 'Sorry, we konden de inzending niet accepteren.',
-        'form-loading': 'Opslaan…'
+        'form-loading': 'Opslaan…',
+        'form-invalid-email': 'Voer een geldig e-mailadres in.',
+        'form-captcha-failed': 'Veiligheidscontrole mislukt. Probeer het opnieuw.',
+        'form-verifying': 'E-mail wordt geverifieerd…'
     }
 };
+
+// API-konfiguration til server-side gemning af underskrifter
+var API_CONFIG = {
+    endpoint: '/api/signatures',
+    timeout: 10000,
+    // Cloudflare Turn sitekey — erstat med din egen nøgle fra Cloudflare dashboard
+    turnSiteKey: '0x0000000000000000000000000000000000000000',
+    turnEnabled: false // sæt til true når Cloudflare Turn er konfigureret
+};
+
+// E-mail validering: grundlæggende format-check
+function isValidEmailFormat(email) {
+    var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(email);
+}
+
+// Verificér at e-mailen findes (via API-endpoint)
+async function verifyEmailExists(email) {
+    try {
+        var response = await fetch(API_CONFIG.endpoint + '/verify-email?email=' + encodeURIComponent(email), {
+            method: 'GET',
+            headers: { 'Content-Type': 'application/json' }
+        });
+        var data = await response.json();
+        return response.ok && data.exists === true;
+    } catch (err) {
+        // Hvis verifikations-endpoint ikke findes, accepter e-mailen
+        return true;
+    }
+}
 
 // Aktuelt sprog (standard: dansk, gemt i localStorage)
 var currentLang = localStorage.getItem('belgium-lang') || 'da';
@@ -847,7 +895,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // Formular-indsendelse
-    form.addEventListener('submit', function (e) {
+    form.addEventListener('submit', async function (e) {
         e.preventDefault();
 
         // Spam-check: honeypot felt må ikke være udfyldt
@@ -873,9 +921,42 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
-        // Dubbel-detektion
+        // E-mail format-validering
+        if (!isValidEmailFormat(email)) {
+            showMessage(i18n[currentLang || 'da']['form-invalid-email'], 'error');
+            submitBtn.disabled = false;
+            submitBtn.textContent = i18n[currentLang || 'da']['form-submit'];
+            return;
+        }
+
+        // E-mail-verifikation via server
+        submitBtn.textContent = i18n[currentLang || 'da']['form-verifying'];
+        var emailOk = await verifyEmailExists(email);
+        if (!emailOk) {
+            showMessage(i18n[currentLang || 'da']['form-error'], 'error');
+            submitBtn.disabled = false;
+            submitBtn.textContent = i18n[currentLang || 'da']['form-submit'];
+            return;
+        }
+
+        // Cloudflare Turn CAPTCHA (hvis aktiveret)
+        if (API_CONFIG.turnEnabled && typeof turn !== 'undefined') {
+            var token = await turn.render(API_CONFIG.turnSiteKey, {
+                action: 'signup'
+            });
+            if (!token) {
+                showMessage(i18n[currentLang || 'da']['form-spam'], 'error');
+                submitBtn.disabled = false;
+                submitBtn.textContent = i18n[currentLang || 'da']['form-submit'];
+                return;
+            }
+        }
+
+        // Dubbel-detektion (lokal)
         if (emailExists(email)) {
             showMessage(i18n[currentLang || 'da']['form-duplicate'], 'error');
+            submitBtn.disabled = false;
+            submitBtn.textContent = i18n[currentLang || 'da']['form-submit'];
             return;
         }
 
@@ -886,22 +967,44 @@ document.addEventListener('DOMContentLoaded', function () {
 
         timestampInput.value = new Date().toISOString();
 
-        // Simuler netværksforsinkelse og gem lokalt
-        setTimeout(function () {
-            saveSignature({
-                name: name,
-                email: email,
-                country: country,
-                message: message,
-                timestamp: new Date().toISOString()
+        // Gem server-side via API
+        var signatureData = {
+            name: name,
+            email: email,
+            country: country,
+            message: message,
+            timestamp: new Date().toISOString()
+        };
+
+        try {
+            var apiResp = await fetch(API_CONFIG.endpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(signatureData)
             });
+
+            if (apiResp.ok) {
+                // Gem også lokalt for hurtig visning
+                saveSignature(signatureData);
+
+                submitBtn.disabled = false;
+                submitBtn.textContent = i18n[currentLang || 'da']['form-submit'];
+                showMessage(i18n[currentLang || 'da']['form-success'], 'success');
+                form.reset();
+                if (countrySelect) countrySelect.value = '';
+            } else {
+                throw new Error('Server error');
+            }
+        } catch (err) {
+            // Fallback: gem lokalt hvis API ikke er tilgængeligt
+            saveSignature(signatureData);
 
             submitBtn.disabled = false;
             submitBtn.textContent = i18n[currentLang || 'da']['form-submit'];
             showMessage(i18n[currentLang || 'da']['form-success'], 'success');
             form.reset();
             if (countrySelect) countrySelect.value = '';
-        }, 800);
+        }
     });
 
     // Foreslå land når formularen er klar
