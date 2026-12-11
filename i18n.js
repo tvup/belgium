@@ -1001,7 +1001,7 @@ document.addEventListener('DOMContentLoaded', function () {
         };
 
         try {
-            var apiResp = await fetch(API_CONFIG.endpoint, {
+            var apiResp = await fetch(API_CONFIG.endpoint + '.php', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(signatureData)
