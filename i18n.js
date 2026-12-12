@@ -849,6 +849,61 @@ document.addEventListener('DOMContentLoaded', function () {
         messageBox.className = 'form-message ' + (type || 'info');
     }
 
+    // Hent underskrifter fra server (eller fallback til localStorage)
+    async function fetchSignatures() {
+        try {
+            var response = await fetch(API_CONFIG.endpoint + '.php', {
+                method: 'GET',
+                headers: { 'Content-Type': 'application/json' }
+            });
+            if (response.ok) {
+                var data = await response.json();
+                if (data.success && Array.isArray(data.signatures)) {
+                    return data.signatures;
+                }
+            }
+        } catch (e) {
+            // Hvis API ikke er tilgængeligt, brug localStorage
+        }
+        return getSignatures();
+    }
+
+    // Vis en enkelt underskrift på listen
+    function renderSignature(sig, index) {
+        var list = document.querySelector('.signature-list');
+        if (!list) return;
+
+        var item = document.createElement('div');
+        item.className = 'signature-item';
+
+        var nameDiv = document.createElement('div');
+        nameDiv.className = 'signature-name';
+        nameDiv.textContent = (index + 1) + '. ' + (sig.name || '') + ', ' + (sig.country || '');
+
+        var roleDiv = document.createElement('div');
+        roleDiv.className = 'signature-role';
+        roleDiv.textContent = 'Medunderskriver';
+
+        item.appendChild(nameDiv);
+        item.appendChild(roleDiv);
+        list.appendChild(item);
+    }
+
+    // Render alle underskrifter på listen (nyeste først)
+    async function renderSignatures() {
+        var list = document.querySelector('.signature-list');
+        if (!list) return;
+
+        // Fjern gamle elementer
+        var existing = list.querySelectorAll('.signature-item');
+        existing.forEach(function(el) { el.remove(); });
+
+        var sigs = await fetchSignatures();
+        sigs.forEach(function(sig, i) {
+            renderSignature(sig, i);
+        });
+    }
+
     // Automatisk landeforeslåelse via IP-geolocation
     function suggestCountry() {
         if (!countrySelect || !countryHint) return;
@@ -1016,6 +1071,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 showMessage(i18n[currentLang || 'da']['form-success'], 'success');
                 form.reset();
                 if (countrySelect) countrySelect.value = '';
+                await renderSignatures();
             } else {
                 throw new Error('Server error');
             }
@@ -1031,6 +1087,9 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    // Foreslå land når formularen er klar
-    document.addEventListener('DOMContentLoaded', suggestCountry);
+    // Foreslå land og render underskrifter når formularen er klar
+    document.addEventListener('DOMContentLoaded', function () {
+        suggestCountry();
+        renderSignatures();
+    });
 })();

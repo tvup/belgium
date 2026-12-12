@@ -59,6 +59,16 @@ if ($method === 'GET' && (strpos($request_uri, '/verify-email') !== false || iss
     exit;
 }
 
+// GET /api/signatures.php - return all signatures (newest first)
+if ($method === 'GET' && !isset($_GET['action'])) {
+    $signatures = readJsonFile($signaturesFile);
+    usort($signatures, function($a, $b) {
+        return strcmp($b['timestamp'] ?? '', $a['timestamp'] ?? '');
+    });
+    echo json_encode(['success' => true, 'signatures' => $signatures]);
+    exit;
+}
+
 // POST /api/signatures
 if ($method === 'POST') {
     $input = json_decode(file_get_contents('php://input'), true);
