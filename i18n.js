@@ -1032,14 +1032,6 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
 
-        // Dubbel-detektion (lokal)
-        if (emailExists(email)) {
-            showMessage(i18n[currentLang || 'da']['form-duplicate'], 'error');
-            submitBtn.disabled = false;
-            submitBtn.textContent = i18n[currentLang || 'da']['form-submit'];
-            return;
-        }
-
         // Indlæs-tilstand
         submitBtn.disabled = true;
         submitBtn.textContent = i18n[currentLang || 'da']['form-loading'];
@@ -1064,9 +1056,6 @@ document.addEventListener('DOMContentLoaded', function () {
             });
 
             if (apiResp.ok) {
-                // Gem også lokalt for hurtig visning
-                saveSignature(signatureData);
-
                 submitBtn.disabled = false;
                 submitBtn.textContent = i18n[currentLang || 'da']['form-submit'];
                 showMessage(i18n[currentLang || 'da']['form-success'], 'success');
