@@ -1074,6 +1074,7 @@ document.addEventListener('DOMContentLoaded', function () {
             showMessage(i18n[currentLang || 'da']['form-success'], 'success');
             form.reset();
             if (countrySelect) countrySelect.value = '';
+            await renderSignatures();
         }
     });
 
