@@ -848,6 +848,17 @@ document.addEventListener('DOMContentLoaded', function () {
         return null;
     }
 
+    // Landekode til fuldt navn (til visning på listen)
+    var countryNames = {
+        'at': 'Østrig', 'be': 'Belgien', 'bg': 'Bulgarien', 'hr': 'Kroatien',
+        'cy': 'Cypern', 'cz': 'Tjekkiet', 'dk': 'Danmark', 'ee': 'Estland',
+        'fi': 'Finland', 'fr': 'Frankrig', 'de': 'Tyskland', 'gr': 'Grækenland',
+        'hu': 'Ungarn', 'ie': 'Irland', 'it': 'Italien', 'lv': 'Letland',
+        'lt': 'Litauen', 'lu': 'Luxembourg', 'mt': 'Malta', 'nl': 'Nederland',
+        'pl': 'Polen', 'pt': 'Portugal', 'ro': 'Rumænien', 'sk': 'Slovakiet',
+        'si': 'Slovenien', 'es': 'Spanien', 'se': 'Sverige', 'eu': 'EU', 'other': 'Andet land'
+    };
+
     // Vis en enkelt underskrift på listen
     function renderSignature(sig, index) {
         var list = document.querySelector('.signature-list');
@@ -858,7 +869,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
         var nameDiv = document.createElement('div');
         nameDiv.className = 'signature-name';
-        nameDiv.textContent = (index + 1) + '. ' + (sig.name || '') + ', ' + (sig.country || '');
+        var countryName = countryNames[sig.country] || sig.country.toUpperCase();
+        nameDiv.textContent = (index + 1) + '. ' + (sig.name || '') + ', ' + countryName;
 
         var roleDiv = document.createElement('div');
         roleDiv.className = 'signature-role';
