@@ -821,27 +821,6 @@ document.addEventListener('DOMContentLoaded', function () {
     // Spam-beskyttelse: registrer tidspunkt for form-visning
     var formShownAt = Date.now();
 
-    // Hent lokale underskrifter (dubbel-detektion)
-    function getSignatures() {
-        try {
-            var raw = localStorage.getItem('belgium-signatures');
-            return raw ? JSON.parse(raw) : [];
-        } catch (e) {
-            return [];
-        }
-    }
-
-    function saveSignature(sig) {
-        var sigs = getSignatures();
-        sigs.push(sig);
-        localStorage.setItem('belgium-signatures', JSON.stringify(sigs));
-    }
-
-    function emailExists(email) {
-        var sigs = getSignatures();
-        return sigs.some(function (s) { return s.email.toLowerCase() === email.toLowerCase(); });
-    }
-
     // Vis form-meddelelse
     function showMessage(text, type) {
         if (!messageBox) return;
@@ -849,7 +828,7 @@ document.addEventListener('DOMContentLoaded', function () {
         messageBox.className = 'form-message ' + (type || 'info');
     }
 
-    // Hent underskrifter fra server (eller fallback til localStorage)
+    // Hent underskrifter fra server
     async function fetchSignatures() {
         try {
             var response = await fetch(API_CONFIG.endpoint + '.php', {
@@ -863,9 +842,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             }
         } catch (e) {
-            // Hvis API ikke er tilgængeligt, brug localStorage
+            // Hvis API ikke er tilgængeligt, vis tom liste
         }
-        return getSignatures();
+        return [];
     }
 
     // Vis en enkelt underskrift på listen
@@ -1066,15 +1045,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 throw new Error('Server error');
             }
         } catch (err) {
-            // Fallback: gem lokalt hvis API ikke er tilgængeligt
-            saveSignature(signatureData);
-
             submitBtn.disabled = false;
             submitBtn.textContent = i18n[currentLang || 'da']['form-submit'];
-            showMessage(i18n[currentLang || 'da']['form-success'], 'success');
+            showMessage(i18n[currentLang || 'da']['form-error'], 'error');
             form.reset();
             if (countrySelect) countrySelect.value = '';
-            await renderSignatures();
         }
     });
 
