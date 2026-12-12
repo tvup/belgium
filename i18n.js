@@ -889,7 +889,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
         var roleDiv = document.createElement('div');
         roleDiv.className = 'signature-role';
-        roleDiv.textContent = 'Medunderskriver';
+        if (index === 0) {
+            roleDiv.textContent = i18n[currentLang || 'da']['sig-1-role'];
+        } else if (index === 1) {
+            roleDiv.textContent = i18n[currentLang || 'da']['sig-2-role'];
+        } else {
+            roleDiv.textContent = i18n[currentLang || 'da']['sig-3-role'];
+        }
 
         item.appendChild(nameDiv);
         item.appendChild(roleDiv);
