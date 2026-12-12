@@ -673,7 +673,7 @@ var API_CONFIG = {
     timeout: 10000,
     // Cloudflare Turn sitekey — erstat med din egen nøgle fra Cloudflare dashboard
     turnSiteKey: '0x4AAAAAAGqFK7EGa6wpfR8-',
-    turnEnabled: false // sæt til true og indsæt sitekey når Cloudflare Turn er konfigureret
+    turnEnabled: true // sæt til true og indsæt sitekey når Cloudflare Turn er konfigureret
 };
 
 // E-mail validering: grundlæggende format-check

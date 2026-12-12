@@ -12,7 +12,7 @@ $request_uri = $_SERVER['REQUEST_URI'];
 
 // Cloudflare Turn / Turnstile konfiguration
 // Indsæt din Secret key fra Cloudflare dashboard for at aktivere validering
-$turnSecretKey = 'YOUR_TURN_SECRET_KEY';
+$turnSecretKey = '0x4AAAAAAGqFK_W242oSETgkwcDizKFtn5k';
 $turnVerifyUrl = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 
 // Håndter preflight OPTIONS
