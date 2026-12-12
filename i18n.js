@@ -123,7 +123,36 @@ var i18n = {
         'form-loading': 'Gemmer…',
         'form-invalid-email': 'Indtast en gyldig e-mailadresse.',
         'form-captcha-failed': 'Sikkerhedstjek mislykkedes. Prøv igen.',
-        'form-verifying': 'Verificerer e-mail…'
+        'form-verifying': 'Verificerer e-mail…',
+        'form-country-at': 'Østrig',
+        'form-country-be': 'Belgien',
+        'form-country-bg': 'Bulgarien',
+        'form-country-hr': 'Kroatien',
+        'form-country-cy': 'Cypern',
+        'form-country-cz': 'Tjekkiet',
+        'form-country-dk': 'Danmark',
+        'form-country-ee': 'Estland',
+        'form-country-fi': 'Finland',
+        'form-country-fr': 'Frankrig',
+        'form-country-de': 'Tyskland',
+        'form-country-gr': 'Grækenland',
+        'form-country-hu': 'Ungarn',
+        'form-country-ie': 'Irland',
+        'form-country-it': 'Italien',
+        'form-country-lv': 'Letland',
+        'form-country-lt': 'Litauen',
+        'form-country-lu': 'Luxembourg',
+        'form-country-mt': 'Malta',
+        'form-country-nl': 'Nederland',
+        'form-country-pl': 'Polen',
+        'form-country-pt': 'Portugal',
+        'form-country-ro': 'Rumænien',
+        'form-country-sk': 'Slovakiet',
+        'form-country-si': 'Slovenien',
+        'form-country-es': 'Spanien',
+        'form-country-se': 'Sverige',
+        'form-country-eu': 'EU',
+        'form-country-other': 'Andet land'
     },
 
     en: {
@@ -780,6 +809,9 @@ function applyLanguage(lang) {
         });
         langSelect.value = lang;
     }
+
+    // Genrender underskriftlisten med oversatte lande-navne
+    renderSignatures();
 }
 
 // Indlæs sprog når DOM er klar
