@@ -1138,4 +1138,7 @@ document.addEventListener('DOMContentLoaded', function () {
         suggestCountry();
         renderSignatures();
     });
+
+    // Gør renderSignatures tilgængelig udenfor IIFE (fx fra applyLanguage)
+    window.renderSignatures = renderSignatures;
 })();
