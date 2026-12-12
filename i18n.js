@@ -858,8 +858,20 @@ document.addEventListener('DOMContentLoaded', function () {
         }).join('');
     }
 
-    // Landekode til fuldt navn (til visning på listen)
-    var countryNames = {
+    // Landekode til fuldt navn (til visning på listen) — oversættes med siden
+    function getCountryName(code, lang) {
+        if (!i18n[lang]) return code.toUpperCase();
+        var key = 'form-country-' + code;
+        var val = i18n[lang][key];
+        if (val) {
+            // Fjern flag-emoji fra begyndelsen (to tegn + valgfrit mellemrum)
+            return val.replace(/^[\u{1F1E6}-\u{1F1FF}]{2}\s*/u, '');
+        }
+        return code.toUpperCase();
+    }
+
+    // Landekode til fuldt navn (dansk fallback hvis sprog ikke findes)
+    var countryNamesDa = {
         'at': 'Østrig', 'be': 'Belgien', 'bg': 'Bulgarien', 'hr': 'Kroatien',
         'cy': 'Cypern', 'cz': 'Tjekkiet', 'dk': 'Danmark', 'ee': 'Estland',
         'fi': 'Finland', 'fr': 'Frankrig', 'de': 'Tyskland', 'gr': 'Grækenland',
@@ -883,7 +895,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         var nameDiv = document.createElement('div');
         nameDiv.className = 'signature-name';
-        var countryName = countryNames[sig.country] || sig.country.toUpperCase();
+        var countryName = getCountryName(sig.country, currentLang || 'da') || sig.country.toUpperCase();
         nameDiv.insertBefore(flagSpan, nameDiv.firstChild);
         nameDiv.appendChild(document.createTextNode(' ' + (index + 1) + '. ' + (sig.name || '') + ', ' + countryName));
 
