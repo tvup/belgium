@@ -644,7 +644,7 @@ var API_CONFIG = {
     timeout: 10000,
     // Cloudflare Turn sitekey — erstat med din egen nøgle fra Cloudflare dashboard
     turnSiteKey: '0x4AAAAAAGqFK7EGa6wpfR8-',
-    turnEnabled: true // sæt til true og indsæt sitekey når Cloudflare Turn er konfigureret
+    turnEnabled: false // sæt til true og indsæt sitekey når Cloudflare Turn er konfigureret
 };
 
 // E-mail validering: grundlæggende format-check
@@ -661,7 +661,8 @@ async function verifyEmailExists(email) {
             headers: { 'Content-Type': 'application/json' }
         });
         var data = await response.json();
-        return response.ok && data.exists !== true;
+        if (!response.ok) return true;  // Server fejlede, accepter e-mailen
+        return data.exists !== true;
     } catch (err) {
         // Hvis verifikations-endpoint ikke findes, accepter e-mailen
         return true;
