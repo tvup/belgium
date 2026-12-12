@@ -848,6 +848,16 @@ document.addEventListener('DOMContentLoaded', function () {
         return null;
     }
 
+    // Landekode til flag-emoji
+    function countryToFlag(code) {
+        if (code === 'eu') return '🇪🇺';
+        if (code === 'other') return '🌍';
+        if (!code || code.length !== 2) return '';
+        return code.toUpperCase().split('').map(function (ch) {
+            return String.fromCodePoint(0x1F1E6 + ch.charCodeAt(0) - 0x41);
+        }).join('');
+    }
+
     // Landekode til fuldt navn (til visning på listen)
     var countryNames = {
         'at': 'Østrig', 'be': 'Belgien', 'bg': 'Bulgarien', 'hr': 'Kroatien',
@@ -867,10 +877,15 @@ document.addEventListener('DOMContentLoaded', function () {
         var item = document.createElement('div');
         item.className = 'signature-item';
 
+        var flagSpan = document.createElement('span');
+        flagSpan.className = 'signature-flag';
+        flagSpan.textContent = countryToFlag(sig.country);
+
         var nameDiv = document.createElement('div');
         nameDiv.className = 'signature-name';
         var countryName = countryNames[sig.country] || sig.country.toUpperCase();
-        nameDiv.textContent = (index + 1) + '. ' + (sig.name || '') + ', ' + countryName;
+        nameDiv.insertBefore(flagSpan, nameDiv.firstChild);
+        nameDiv.appendChild(document.createTextNode(' ' + (index + 1) + '. ' + (sig.name || '') + ', ' + countryName));
 
         var roleDiv = document.createElement('div');
         roleDiv.className = 'signature-role';
