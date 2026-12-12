@@ -811,7 +811,7 @@ function applyLanguage(lang) {
     }
 
     // Genrender underskriftlisten med oversatte lande-navne
-    renderSignatures();
+    window.renderSignatures();
 }
 
 // Indlæs sprog når DOM er klar
