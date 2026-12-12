@@ -978,6 +978,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         // Spam-check: honeypot felt må ikke være udfyldt
         var website = document.getElementById('form-website');
+        if (website) website.value = '';
         if (website && website.value.trim() !== '') {
             showMessage(i18n[currentLang || 'da']['form-spam'], 'error');
             return;
