@@ -842,9 +842,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             }
         } catch (e) {
-            // Hvis API ikke er tilgængeligt, vis tom liste
+            // Hvis API ikke er tilgængeligt, signalisér fejl
         }
-        return [];
+        return null;
     }
 
     // Vis en enkelt underskrift på listen
@@ -873,11 +873,13 @@ document.addEventListener('DOMContentLoaded', function () {
         var list = document.querySelector('.signature-list');
         if (!list) return;
 
+        var sigs = await fetchSignatures();
+        if (sigs === null) return; // Server fejlede, behold nuværende liste
+
         // Fjern gamle elementer
         var existing = list.querySelectorAll('.signature-item');
         existing.forEach(function(el) { el.remove(); });
 
-        var sigs = await fetchSignatures();
         sigs.forEach(function(sig, i) {
             renderSignature(sig, i);
         });
