@@ -1093,10 +1093,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 });
             };
             await waitForTurnstile();
-            turnToken = await turnstile.execute('#turnstile-container', {
+
+            // Render widget først (krævet af Cloudflare), så hent token via execute()
+            var widgetId = await turnstile.render('#turnstile-container', {
                 sitekey: API_CONFIG.turnSiteKey,
                 action: 'signup'
             });
+            turnToken = await turnstile.execute(widgetId);
             if (!turnToken) {
                 showMessage(i18n[currentLang || 'da']['form-spam'], 'error');
                 submitBtn.disabled = false;
