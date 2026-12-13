@@ -1078,7 +1078,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
         // Cloudflare Turn CAPTCHA (hvis aktiveret)
         var turnToken = '';
-        if (API_CONFIG.turnEnabled && typeof turnstile !== 'undefined') {
+        if (API_CONFIG.turnEnabled) {
+            // Vent på at Cloudflare Turnstile scriptet er loaded
+            var waitForTurnstile = function () {
+                return new Promise(function (resolve) {
+                    var check = function () {
+                        if (typeof turnstile !== 'undefined') {
+                            resolve();
+                        } else {
+                            setTimeout(check, 100);
+                        }
+                    };
+                    check();
+                });
+            };
+            await waitForTurnstile();
             turnToken = await turnstile.execute('#turnstile-container', {
                 sitekey: API_CONFIG.turnSiteKey,
                 action: 'signup'
